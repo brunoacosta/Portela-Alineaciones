@@ -1,6 +1,6 @@
 // src/components/VideoModal.jsx
 import { Fragment } from 'react';
-import { Dialog, Transition } from '@headlessui/react';
+import { Dialog, DialogPanel, DialogTitle, Transition } from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 
 export default function VideoModal({ isOpen, closeModal, videoUrl }) {
@@ -69,7 +69,7 @@ export default function VideoModal({ isOpen, closeModal, videoUrl }) {
                             leaveFrom="opacity-100 scale-100"
                             leaveTo="opacity-0 scale-95"
                         >
-                            <Dialog.Panel className="w-full max-w-6xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all">
+                            <DialogPanel className="w-full max-w-6xl transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-xl transition-all">
                                 {/* Close Button */}
                                 <button
                                     onClick={closeModal}
@@ -81,12 +81,12 @@ export default function VideoModal({ isOpen, closeModal, videoUrl }) {
                                 <div className="grid md:grid-cols-3 gap-0">
                                     {/* Left Side - Text Content (1/3) */}
                                     <div className="md:col-span-1 p-8 flex flex-col justify-center">
-                                        <Dialog.Title
+                                        <DialogTitle
                                             as="h3"
                                             className="text-3xl font-bold text-gray-900 mb-4 border-b-4 border-taller-red pb-3"
                                         >
                                             Presentación de Herramienta Gaho
-                                        </Dialog.Title>
+                                        </DialogTitle>
 
                                         <div className="mt-4 space-y-4">
                                             <p className="text-gray-600 leading-relaxed">
@@ -145,7 +145,7 @@ export default function VideoModal({ isOpen, closeModal, videoUrl }) {
                                         </div>
                                     </div>
                                 </div>
-                            </Dialog.Panel>
+                            </DialogPanel>
                         </Transition.Child>
                     </div>
                 </div>

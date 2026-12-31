@@ -6,6 +6,7 @@ import ImageCarousel from '../components/ImageCarousel';
 import WhatsAppButton from '../components/WhatsAppButton';
 import ServiceModal from '../components/ServiceModal';
 import VideoModal from '../components/VideoModal';
+import ClosedNoticeModal from '../components/ClosedNoticeModal';
 import { services } from '../information/servicesData';
 import { WrenchScrewdriverIcon, AcademicCapIcon, ShieldCheckIcon, CalendarDaysIcon, PlayCircleIcon, MegaphoneIcon } from '@heroicons/react/24/outline';
 
@@ -113,6 +114,9 @@ export default function HomePage() {
                 closeModal={closeVideoModal}
                 videoUrl={courseVideoUrl}
             />
+
+            {/* Aviso de cierre temporal */}
+            <ClosedNoticeModal />
 
             <main>
                 {/* Carrusel de Imágenes */}

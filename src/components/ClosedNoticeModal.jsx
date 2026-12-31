@@ -2,7 +2,6 @@ import { Description, Dialog, DialogPanel, DialogTitle, Transition } from '@head
 import { Fragment, useState } from 'react';
 import { CalendarDaysIcon, SparklesIcon, XMarkIcon } from '@heroicons/react/24/outline';
 
-const STORAGE_KEY = 'portela-aviso-cierre-enero-2027';
 // El taller retoma la atención el 15 de enero: desde esa fecha el aviso no se muestra.
 const REOPEN_DATE = new Date(2027, 0, 15);
 
@@ -12,27 +11,11 @@ const hasWorkshopReopened = () => {
     return today >= REOPEN_DATE;
 };
 
-const shouldShowNotice = () => {
-    if (typeof window === 'undefined') return false;
-    if (hasWorkshopReopened()) return false;
-
-    try {
-        return localStorage.getItem(STORAGE_KEY) !== 'true';
-    } catch {
-        return true;
-    }
-};
-
 export default function ClosedNoticeModal() {
-    const [isOpen, setIsOpen] = useState(shouldShowNotice);
+    const [isOpen, setIsOpen] = useState(() => !hasWorkshopReopened());
 
     const closeModal = () => {
         setIsOpen(false);
-        try {
-            localStorage.setItem(STORAGE_KEY, 'true');
-        } catch {
-            // Si el navegador bloquea el almacenamiento, el aviso igual se cierra en esta visita.
-        }
     };
 
     if (hasWorkshopReopened()) return null;
